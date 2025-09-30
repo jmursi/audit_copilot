@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generative AI & ML in Audit and Accounting</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            background: white;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #764ba2;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        h3 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            margin-top: 25px;
+        }
+
+        .content {
+            max-width: 1200px;
+            width: 100%;
+            height: 80%;
+            overflow-y: auto;
+        }
+
+        .content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .content::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin: 15px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        li:before {
+            content: "▸";
+            color: #667eea;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .box {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            margin: 20px 0;
+        }
+
+        .box h3 {
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+
+        .demo-box {
+            background: #f8f9fa;
+            border: 2px dashed #667eea;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .prompt {
+            background: #2d3748;
+            color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            font-size: 1.1em;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffd70040 0%, #ffd70040 100%);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            background: #667eea;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(118, 75, 162, 0.4);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #667eea;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .title-slide {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .title-slide h1 {
+            color: white;
+            font-size: 4em;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            opacity: 0.9;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            h2 {
+                font-size: 1.5em;
+            }
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <div class="slide-counter">
+            <span id="current-slide">1</span> / <span id="total-slides">25</span>
+        </div>
+
+        <!-- Slide 1: Title -->
+        <div class="slide active title-slide">
+            <div class="content">
+                <div class="icon">🤖</div>
+                <h1>Generative AI & Machine Learning in Audit and Accounting</h1>
+                <p class="subtitle">A Comprehensive Demo Guide with Microsoft Copilot</p>
+                <p class="subtitle" style="margin-top: 40px; font-size: 1.2em;">Interactive Presentation • Step-by-Step Demos • Real-World Applications</p>
+            </div>
+        </div>
+
+        <!-- NEW Slide 2: What is Prompt Engineering? -->
+        <div class="slide">
+            <div class="content">
+                <h2>🎯 What is Prompt Engineering?</h2>
+                <div class="box">
+                    <h3>Definition</h3>
+                    <p style="font-size: 1.3em; line-height: 1.8;">Prompt engineering is the art and science of <span class="highlight">designing and refining questions or commands</span> we give to AI systems to get better, more accurate outputs.</p>
+                </div>
+                <div class="two-column" style="margin-top: 30px;">
+                    <div class="box">
+                        <h3>💡 Why It Matters for Auditors</h3>
+                        <ul>
+                            <li>Dramatically <span class="highlight">boost productivity</span></li>
+                            <li>Improve accuracy of AI outputs</li>
+                            <li>Reduce AI hallucinations</li>
+                            <li>Automate repetitive tasks</li>
+                            <li>Handle complex analysis faster</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>⚡ Real Impact</h3>
+                        <ul>
+                            <li>Tasks that took <span class="highlight">hours → seconds</span></li>
+                            <li>Draft reports automatically</li>
+                            <li>Summarize 100-page documents</li>
+                            <li>Analyze massive datasets</li>
+                            <li>Extract insights from invoices</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW Slide 3: Prompt Structure Framework -->
+        <div class="slide">
+            <div class="content">
+                <h2>📐 Effective Prompt Structure</h2>
+                <div class="box" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <h3 style="color: white; font-size: 2em; text-align: center;">The Prompt Formula</h3>
+                    <p style="font-size: 1.5em; text-align: center; margin: 30px 0;">
+                        <span style="background: rgba(255,255,255,0.3); padding: 10px 20px; border-radius: 10px; margin: 5px;">CONTEXT</span> + 
+                        <span style="background: rgba(255,255,255,0.3); padding: 10px 20px; border-radius: 10px; margin: 5px;">TASK</span> + 
+                        <span style="background: rgba(255,255,255,0.3); padding: 10px 20px; border-radius: 10px; margin: 5px;">FORMAT</span> + 
+                        <span style="background: rgba(255,255,255,0.3); padding: 10px 20px; border-radius: 10px; margin: 5px;">CONSTRAINTS</span>
+                    </p>
+                </div>
+                <div class="demo-box" style="margin-top: 30px;">
+                    <h3>Example for Audit</h3>
+                    <div style="font-size: 1.2em; line-height: 2;">
+                        <p><strong>Context:</strong> "You are reviewing vendor payments for fraud detection"</p>
+                        <p><strong>Task:</strong> "Identify the top 5 vendors by spend"</p>
+                        <p><strong>Format:</strong> "Present in a table with percentages"</p>
+                        <p><strong>Constraints:</strong> "Focus only on 2024 transactions over $10,000"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW Slide 4: Key Prompt Techniques Overview -->
+        <div class="slide">
+            <div class="content">
+                <h2>🔑 Key Prompt Engineering Techniques</h2>
+                <div class="two-column">
+                    <div class="box">
+                        <h3>1️⃣ Zero-Shot Prompting</h3>
+                        <p>Ask without examples - rely on AI's knowledge</p>
+                        <div class="prompt" style="font-size: 0.95em; margin-top: 10px;">"Summarize key financial risks in an annual report"</div>
+                    </div>
+                    <div class="box">
+                        <h3>2️⃣ Few-Shot Prompting</h3>
+                        <p>Provide examples to guide the response</p>
+                        <div class="prompt" style="font-size: 0.95em; margin-top: 10px;">"Here are 3 variance examples... Now explain this variance:"</div>
+                    </div>
+                    <div class="box">
+                        <h3>3️⃣ Chain-of-Thought</h3>
+                        <p>Ask AI to explain reasoning step-by-step</p>
+                        <div class="prompt" style="font-size: 0.95em; margin-top: 10px;">"Revenue up 15% but profit down 5%. Analyze why, step by step"</div>
+                    </div>
+                    <div class="box">
+                        <h3>4️⃣ Chain of Drafts</h3>
+                        <p>Structure responses progressively</p>
+                        <div class="prompt" style="font-size: 0.95em; margin-top: 10px;">"Analyze profitability: 1) Overview 2) Drivers 3) Trends 4) Actions"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW Slide 5: Advanced Techniques -->
+        <div class="slide">
+            <div class="content">
+                <h2>🚀 Advanced Prompt Techniques</h2>
+                <table style="font-size: 1em;">
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Technique</th>
+                            <th style="width: 40%;">Description</th>
+                            <th style="width: 35%;">Audit Use Case</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Chunking</strong></td>
+                            <td>Break complex info into smaller parts</td>
+                            <td>Process long financial reports in sections</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Explicit Reasoning</strong></td>
+                            <td>Force step-by-step calculations</td>
+                            <td>Calculate liquidity ratios with transparency</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Agent Prompting</strong></td>
+                            <td>Create specialized AI "experts"</td>
+                            <td>"You are an Excel Expert... analyze this data"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Team Prompting</strong></td>
+                            <td>Multiple AI agents collaborate</td>
+                            <td>FP&A Expert → Marketing → Developer workflow</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Socratic Prompting</strong></td>
+                            <td>Ask questions that lead to deep exploration</td>
+                            <td>Uncover assumptions in financial analysis</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fact-Checking</strong></td>
+                            <td>Verify accuracy and sources</td>
+                            <td>Cross-verify regulatory compliance info</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- NEW Slide 6: Technique Deep Dive - Zero-Shot -->
+        <div class="slide">
+            <div class="content">
+                <h2>Technique #1: Zero-Shot Prompting</h2>
+                <div class="box">
+                    <h3>What It Is</h3>
+                    <p style="font-size: 1.2em; line-height: 1.8;">Ask AI to complete a task <span class="highlight">without providing examples</span>. Relies on the model's pre-trained knowledge.</p>
+                </div>
+                <h3>Example</h3>
+                <div class="prompt">"Summarize the key financial risks in a company's annual report."</div>
+                <div class="demo-box">
+                    <h3>Expected Output</h3>
+                    <p style="font-size: 1.1em;">AI generates comprehensive list including:</p>
+                    <ul style="font-size: 1.1em;">
+                        <li>Liquidity Risk - Cash flow challenges</li>
+                        <li>Credit Risk - Customer defaults</li>
+                        <li>Market Risk - Interest rate, FX exposure</li>
+                        <li>Operational Risk - Internal failures, fraud</li>
+                        <li>Regulatory & Compliance Risk</li>
+                        <li>Cybersecurity Risk</li>
+                        <li>ESG Risk - Sustainability issues</li>
+                    </ul>
+                </div>
+                <p style="margin-top: 20px; font-size: 1.1em;"><strong>💡 Best For:</strong> General knowledge tasks, initial exploration</p>
+            </div>
+        </div>
+
+        <!-- NEW Slide 7: Technique Deep Dive - Few-Shot -->
+        <div class="slide">
+            <div class="content">
+                <h2>Technique #2: Few-Shot Prompting</h2>
+                <div class="box">
+                    <h3>What It Is</h3>
+                    <p style="font-size: 1.2em; line-height: 1.8;">Provide AI with <span class="highlight">a few examples</span> to guide its response format and style.</p>
+                </div>
+                <h3>Example</h3>
+                <div class="prompt">"Here are examples of budget variance explanations:
+1. Revenue increased by 10% due to higher-than-expected sales.
+2. Operating expenses rose by 5% because of supply chain disruptions.
+
+Now explain this variance: Actual revenue was $1.2M, budgeted was $1M."</div>
+                <div class="demo-box">
+                    <h3>Expected Output</h3>
+                    <p style="font-size: 1.2em; background: #f0f9ff; padding: 15px; border-radius: 8px;">
+                        "Revenue increased by 20% due to higher-than-expected sales."
+                    </p>
+                </div>
+                <p style="margin-top: 20px; font-size: 1.1em;"><strong>💡 Best For:</strong> Financial commentary, transaction classification, standardized reports</p>
+            </div>
+        </div>
+
+        <!-- NEW Slide 8: Technique Deep Dive - Chain-of-Thought -->
+        <div class="slide">
+            <div class="content">
+                <h2>Technique #3: Chain-of-Thought (CoT)</h2>
+                <div class="box">
+                    <h3>What It Is</h3>
+                    <p style="font-size: 1.2em; line-height: 1.8;">Encourage AI to <span class="highlight">explain reasoning step-by-step</span> before concluding. Enhanced logical reasoning for complex analysis.</p>
+                </div>
+                <h3>Example</h3>
+                <div class="prompt">"A company's revenue increased by 15% in Q3, but net profit declined by 5%. Analyze why this could have happened, step by step."</div>
+                <div class="demo-box">
+                    <h3>AI Reasoning Process</h3>
+                    <ul style="font-size: 1.1em;">
+                        <li><strong>Step 1:</strong> Analyze cost increases (COGS, operating expenses)</li>
+                        <li><strong>Step 2:</strong> Consider pricing strategies (discounts, promotions)</li>
+                        <li><strong>Step 3:</strong> Review product mix (lower-margin products sold)</li>
+                        <li><strong>Step 4:</strong> Check financing costs (higher interest)</li>
+                        <li><strong>Step 5:</strong> Examine one-time expenses</li>
+                        <li><strong>Step 6:</strong> Conclude with comprehensive analysis</li>
+                    </ul>
+                </div>
+                <p style="margin-top: 20px; font-size: 1.1em;"><strong>💡 Best For:</strong> Root-cause analysis, audit explanations, complex financial reasoning</p>
+            </div>
+        </div>
+
+        <!-- NEW Slide 9: Technique Deep Dive - Agent Prompting -->
+        <div class="slide">
+            <div class="content">
+                <h2>Technique #4: Agent Prompting</h2>
+                <div class="box">
+                    <h3>What It Is</h3>
+                    <p style="font-size: 1.2em; line-height: 1.8;">Frame prompts as if AI is a <span class="highlight">specialized expert or agent</span> with specific skills and knowledge.</p>
+                </div>
+                <h3>Creating Your Agent (6 Components)</h3>
+                <div class="two-column">
+                    <div>
+                        <ul style="font-size: 1.1em;">
+                            <li><strong>NAME:</strong> "You are an Excel & Financial Expert"</li>
+                            <li><strong>DEFINITION:</strong> "Experienced Financial Analyst"</li>
+                            <li><strong>KNOWLEDGE:</strong> Strategic consulting, data analysis</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul style="font-size: 1.1em;">
+                            <li><strong>TRAITS:</strong> High business acumen, Excel skills</li>
+                            <li><strong>ANALYSIS:</strong> Descriptive & diagnostic</li>
+                            <li><strong>OUTPUT:</strong> Tables, formulas, step-by-step</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="prompt" style="margin-top: 20px; font-size: 1em;">"You are a Senior Audit Manager with 15 years of experience in fraud detection. You specialize in vendor payment analysis and internal controls testing. Analyze this transaction dataset for red flags using your expertise. Start by asking me what specific concerns I have."</div>
+                <p style="margin-top: 20px; font-size: 1.1em;"><strong>💡 Best For:</strong> Specialized analysis, technical guidance, role-based perspectives</p>
+            </div>
+        </div>
+
+        <!-- NEW Slide 10: Technique Deep Dive - Explicit Reasoning -->
+        <div class="slide">
+            <div class="content">
+                <h2>Technique #5: Explicit Reasoning</h2>
+                <div class="box">
+                    <h3>What It Is</h3>
+                    <p style="font-size: 1.2em; line-height: 1.8;">Force AI to <span class="highlight">show all calculations step-by-step</span> like a spreadsheet. Reduces errors and increases transparency.</p>
+                </div>
+                <h3>Example</h3>
+                <div class="prompt">"Calculate the Current Ratio for our company. Show step-by-step calculations. Current assets: $500,000. Current liabilities: $250,000."</div>
+                <div class="demo-box">
+                    <h3>AI Output with Explicit Reasoning</h3>
+                    <div style="font-size: 1.1em; line-height: 2;">
+                        <p><strong>Step 1:</strong> Define - "Current Ratio = Current Assets ÷ Current Liabilities"</p>
+                        <p><strong>Step 2:</strong> Insert Data - "Current Assets = $500,000 | Current Liabilities = $250,000"</p>
+                        <p><strong>Step 3:</strong> Calculate - "$500,000 ÷ $250,000 = 2.0"</p>
+                        <p><strong>Step 4:</strong> Interpret - "Current Ratio is 2.0, meaning company has $2 in current assets for every $1 of liabilities"</p>
+                    </div>
+                </div>
+                <p style="margin-top: 20px; font-size: 1.1em;"><strong>💡 Best For:</strong> Financial calculations, ratio analysis, ensuring accuracy</p>
+            </div>
+        </div>
+
+        <!-- NEW Slide 11: Practical Tips for Better Prompts -->
+        <div class="slide">
+            <div class="content">
+                <h2>✅ Practical Tips for Better Prompts</h2>
+                <div class="two-column">
+                    <div class="box">
+                        <h3>✓ DO</h3>
+                        <ul style="font-size: 1.1em;">
+                            <li>Be specific about what you want</li>
+                            <li>Provide context and background</li>
+                            <li>Specify desired output format</li>
+                            <li>Set clear constraints and parameters</li>
+                            <li>Ask for step-by-step reasoning</li>
+                            <li>Iterate and refine prompts</li>
+                            <li>Request sources for verification</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>✗ DON'T</h3>
+                        <ul style="font-size: 1.1em;">
+                            <li>Use vague or ambiguous language</li>
+                            <li>Ask multiple unrelated questions at once</li>
+                            <li>Assume AI knows your specific context</li>
+                            <li>Accept first output without review</li>
+                            <li>Skip validation of AI outputs</li>
+                            <li>Use AI for final decisions without human review</li>
+                            <li>Share sensitive data with free tools</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW Slide 12: Prompt Optimization -->
+        <div class="slide">
+            <div class="content">
+                <h2>🔄 Iterative Prompt Optimization</h2>
+                <div class="box">
+                    <h3>The Optimization Process</h3>
+                    <p style="font-size: 1.2em; line-height: 1.8;">Start with a basic prompt and ask AI to <span class="highlight">improve it</span> based on your desired results.</p>
+                </div>
+                <h3>Example: Optimizing a Weak Prompt</h3>
+                <div style="background: #fff3cd; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <p style="font-size: 1.1em;"><strong>❌ Weak Prompt:</strong></p>
+                    <div class="prompt" style="background: #dc3545;">"Analyze this data."</div>
+                </div>
+                <div style="background: #d1ecf1; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <p style="font-size: 1.1em;"><strong>✅ Optimized Prompt:</strong></p>
+                    <div class="prompt" style="background: #28a745;">"You are a financial auditor reviewing vendor transactions. Analyze this dataset for the following:
+1. Identify vendors exceeding 20% of total spend (concentration risk)
+2. Flag transactions >3x the average (outlier detection)
+3. Find duplicate payments within 7 days
+4. Present findings in a table with risk ratings (High/Medium/Low)
+Focus on 2024 Q1-Q3 transactions only."</div>
+                </div>
+                <p style="font-size: 1.1em; margin-top: 20px;"><strong>💡 Pro Tip:</strong> Ask AI: "How can I improve this prompt to get better results?"</p>
+            </div>
+        </div>
+
+        <!-- Slide 13 (previously 2): Why AI in Audit? -->
+        <div class="slide">
+            <div class="content">
+                <h2>🔹 Why AI in Audit & Accounting?</h2>
+                <div class="two-column">
+                    <div class="box">
+                        <h3>😰 Pain Points Today</h3>
+                        <ul>
+                            <li>Manual reconciliations consuming <span class="highlight">40-60% of audit time</span></li>
+                            <li>Time wasted preparing standard reports</li>
+                            <li>Fraud risk hidden in large datasets</li>
+                            <li>Repetitive, low-value tasks</li>
+                            <li>Traditional sampling limitations</li>
+                            <li>Late-stage error detection</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>✨ AI Promise</h3>
+                        <ul>
+                            <li><span class="highlight">70% reduction</span> in manual work</li>
+                            <li>Spot anomalies quickly using patterns</li>
+                            <li>Natural language queries (no formulas!)</li>
+                            <li>Free auditors for higher-value work</li>
+                            <li>Enable continuous auditing</li>
+                            <li>Analyze 100% of transactions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: First Demo Setup -->
+        <div class="slide">
+            <div class="content">
+                <h2>🎯 Demo #1: Getting Started with Copilot</h2>
+                <div class="demo-box">
+                    <h3><span class="step-number">1</span>Prerequisites</h3>
+                    <ul>
+                        <li>Microsoft 365 subscription with Copilot access</li>
+                        <li>Excel desktop app (latest version)</li>
+                        <li>Sample dataset prepared</li>
+                    </ul>
+                </div>
+                <div class="demo-box">
+                    <h3><span class="step-number">2</span>Step-by-Step Setup</h3>
+                    <ul>
+                        <li>Open Excel → Load sample dataset (expenses, revenue, transactions)</li>
+                        <li>Format as Table → Select data → <code>Ctrl + T</code></li>
+                        <li>Activate Copilot → Click the Copilot icon (top-right ribbon)</li>
+                    </ul>
+                </div>
+                <div class="prompt">
+                    Try these prompts:<br>
+                    → "Summarize this dataset in 3 bullet points."<br>
+                    → "Why did expenses increase in Q2 compared to Q1?"<br>
+                    → "What are the top 3 trends I should know about?"
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: What is GenAI? -->
+        <div class="slide">
+            <div class="content">
+                <h2>🔹 Generative AI in Accounting</h2>
+                <div class="box">
+                    <h3>What is GenAI?</h3>
+                    <p style="font-size: 1.2em; line-height: 1.8;">AI that <span class="highlight">creates new content</span> → summaries, reports, checklists, narratives, explanations. Built on Large Language Models (LLMs) that understand context and generate human-like text.</p>
+                </div>
+                <h3>Key Applications:</h3>
+                <div class="two-column">
+                    <ul>
+                        <li><strong>Audit Documentation:</strong> Draft reports, management letters</li>
+                        <li><strong>Financial Analysis:</strong> Explain ratios and variances</li>
+                        <li><strong>Process Automation:</strong> Create checklists, SOPs</li>
+                    </ul>
+                    <ul>
+                        <li><strong>Client Communication:</strong> Clear explanations of complex issues</li>
+                        <li><strong>Regulatory Compliance:</strong> Draft disclosure notes</li>
+                        <li><strong>Training Materials:</strong> Create learning guides</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Trial Balance Demo -->
+        <div class="slide">
+            <div class="content">
+                <h2>🎯 Demo #2: Trial Balance Analysis</h2>
+                <div class="demo-box">
+                    <h3><span class="step-number">1</span>Prepare Your Data</h3>
+                    <ul>
+                        <li>Open Excel → Load Trial Balance (Account Name | Debit | Credit | Balance)</li>
+                        <li>Ensure data is in table format (Insert > Table)</li>
+                        <li>Add columns for Period, Year for comparative analysis</li>
+                    </ul>
+                </div>
+                <div class="demo-box">
+                    <h3><span class="step-number">2</span>Activate Copilot</h3>
+                    <ul>
+                        <li>Click Copilot button in Excel ribbon</li>
+                        <li>Ensure cursor is within the data table</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Trial Balance Prompts -->
+        <div class="slide">
+            <div class="content">
+                <h2>Demo #2: Progressive Prompts</h2>
+                <h3>Basic Analysis</h3>
+                <div class="prompt">"List the top 5 expense categories and their total amounts."</div>
+                
+                <h3>Comparative Analysis</h3>
+                <div class="prompt">"Compare total expenses between Q1 and Q2. What's driving the change?"</div>
+                
+                <h3>Narrative Generation</h3>
+                <div class="prompt">"Write a short commentary on revenue growth in 2024 suitable for an audit report."</div>
+                
+                <h3>Ratio Analysis</h3>
+                <div class="prompt">"Calculate the gross profit margin and explain what it means in simple terms."</div>
+                
+                <h3>Risk Identification</h3>
+                <div class="prompt">"Identify any expense categories that seem unusually high or out of proportion."</div>
+            </div>
+        </div>
+
+        <!-- Slide 7: What is ML? -->
+        <div class="slide">
+            <div class="content">
+                <h2>🔹 Machine Learning in Audit (No-Code)</h2>
+                <div class="box">
+                    <h3>What is ML in Practice?</h3>
+                    <p style="font-size: 1.2em; line-height: 1.8;">Using AI tools to find patterns, detect anomalies, make predictions, and score risk</p>
+                </div>
+                <h3>Key Applications:</h3>
+                <div class="two-column">
+                    <div>
+                        <h3>🔍 Fraud Detection</h3>
+                        <ul>
+                            <li>Benford's Law analysis</li>
+                            <li>Duplicate payment detection</li>
+                            <li>Round-dollar flags</li>
+                            <li>After-hours transactions</li>
+                            <li>Ghost employee detection</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>📊 Predictive Analytics</h3>
+                        <ul>
+                            <li>Revenue forecasting</li>
+                            <li>Cash flow predictions</li>
+                            <li>Expected credit loss modeling</li>
+                            <li>Budget variance predictions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Transaction Analysis Demo Setup -->
+        <div class="slide">
+            <div class="content">
+                <h2>🎯 Demo #3: Transaction Analysis & Fraud Detection</h2>
+                <div class="demo-box">
+                    <h3>Dataset Setup</h3>
+                    <ul>
+                        <li><strong>File:</strong> Transaction dataset (Date | Vendor | Amount | Category | Payment Method | Approver)</li>
+                        <li><strong>Size:</strong> 200-500 transactions for meaningful patterns</li>
+                        <li><strong>Note:</strong> Include some intentional anomalies for demo purposes</li>
+                    </ul>
+                </div>
+                <div class="demo-box">
+                    <h3>Setup Steps</h3>
+                    <ul>
+                        <li><span class="step-number">1</span>Open transactions dataset in Excel</li>
+                        <li><span class="step-number">2</span>Format as Table (Ctrl + T)</li>
+                        <li><span class="step-number">3</span>Open Copilot panel</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Phase 1 Prompts -->
+        <div class="slide">
+            <div class="content">
+                <h2>Demo #3: Phase 1 - Initial Exploration</h2>
+                <h3>Overall Summary</h3>
+                <div class="prompt">"Summarize the transaction patterns in this dataset. What stands out?"</div>
+                
+                <h3>Anomaly Detection - High Values</h3>
+                <div class="prompt">"Highlight any transactions greater than 3x the average amount."</div>
+                
+                <h3>Anomaly Detection - Unusual Patterns</h3>
+                <div class="prompt">"Show me the 10 largest unusual payments that don't fit normal patterns."</div>
+                
+                <h3>Vendor Concentration Analysis</h3>
+                <div class="prompt">"Rank vendors by total spend and highlight if any one vendor exceeds 20% of total."</div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Phase 2 Prompts -->
+        <div class="slide">
+            <div class="content">
+                <h2>Demo #3: Phase 2 - Advanced Analysis</h2>
+                <h3>Duplicate Detection</h3>
+                <div class="prompt">"Find any duplicate or near-duplicate transactions that might be payment errors."</div>
+                
+                <h3>Trend Analysis</h3>
+                <div class="prompt">"Show spending trends by month. Are there any unusual spikes?"</div>
+                
+                <h3>Category Breakdown</h3>
+                <div class="prompt">"Create a pivot table showing spending by category and vendor."</div>
+                <p style="font-size: 1.1em; margin: 20px 0;">Then ask: <em>"Which categories show the most volatility?"</em></p>
+                
+                <h3>Round Dollar Testing</h3>
+                <div class="prompt">"Show me all transactions that are exact round numbers (e.g., $1,000.00, $5,000.00)."</div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Phase 3 Prompts -->
+        <div class="slide">
+            <div class="content">
+                <h2>Demo #3: Phase 3 - Visualization & Reporting</h2>
+                <h3>Create Visual</h3>
+                <div class="prompt">"Create a bar chart showing top 10 vendors by spend."</div>
+                
+                <h3>Explain the Visual</h3>
+                <div class="prompt">"Explain this chart in 3 sentences suitable for an audit report."</div>
+                
+                <h3>Generate Audit Finding</h3>
+                <div class="prompt">"Draft an audit finding about vendor concentration risk based on this analysis."</div>
+                
+                <h3>Predictive Analysis</h3>
+                <div class="prompt">"Based on the past 6 months of data, predict next quarter's total spending by category."</div>
+                
+                <h3>Seasonality Detection</h3>
+                <div class="prompt">"Is there any seasonal pattern in these transactions? When does spending peak?"</div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Tools Overview -->
+        <div class="slide">
+            <div class="content">
+                <h2>🔹 Tools in the Market</h2>
+                <div class="two-column">
+                    <div class="box">
+                        <h3>🤖 Generative AI Tools</h3>
+                        <ul>
+                            <li><strong>Microsoft Copilot:</strong> Excel, Word, Outlook, PowerPoint</li>
+                            <li><strong>ChatGPT Plus:</strong> Complex narratives, technical standards</li>
+                            <li><strong>Claude:</strong> Detailed analysis, document review</li>
+                            <li><strong>Gemini:</strong> Multi-source synthesis</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>📊 Audit Analytics Platforms</h3>
+                        <ul>
+                            <li><strong>CaseWare IDEA:</strong> Data analytics, fraud detection</li>
+                            <li><strong>ACL Analytics:</strong> Continuous auditing</li>
+                            <li><strong>MindBridge AI:</strong> ML-based anomaly detection</li>
+                            <li><strong>Auditoria.AI:</strong> Autonomous accounting</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: More Tools -->
+        <div class="slide">
+            <div class="content">
+                <h2>Tools Ecosystem (Continued)</h2>
+                <div class="two-column">
+                    <div class="box">
+                        <h3>📈 Modern AI Solutions</h3>
+                        <ul>
+                            <li><strong>BlackLine:</strong> Financial close automation</li>
+                            <li><strong>Docyt:</strong> AI bookkeeping</li>
+                            <li><strong>Alteryx:</strong> No-code predictive analytics</li>
+                            <li><strong>Power BI with AI:</strong> Automated insights</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>🚀 Emerging Technologies</h3>
+                        <ul>
+                            <li><strong>DataRobot:</strong> Automated ML</li>
+                            <li><strong>UiPath:</strong> RPA for routine tasks</li>
+                            <li><strong>Rossum:</strong> Intelligent document processing</li>
+                            <li><strong>Nanonets:</strong> OCR and data extraction</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Risks Overview -->
+        <div class="slide">
+            <div class="content">
+                <h2>🔹 Risks & Controls</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Risk</th>
+                            <th>Control Measures</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>AI Hallucinations</strong><br>Plausible but incorrect info</td>
+                            <td>Always verify outputs, dual review process, test on known datasets first</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Data Security</strong><br>Sensitive data exposure</td>
+                            <td>Use enterprise versions, never use free tools with client data, anonymize data</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bias & Fairness</strong><br>Skewed results</td>
+                            <td>Test on diverse datasets, combine AI with human judgment</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Over-Reliance</strong><br>Skill degradation</td>
+                            <td>Maintain manual competencies, use AI as assistant not replacement</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 15: Governance -->
+        <div class="slide">
+            <div class="content">
+                <h2>Best Practices Framework</h2>
+                <div class="two-column">
+                    <div class="box">
+                        <h3>🛡️ Governance</h3>
+                        <ul>
+                            <li>Establish AI usage policy</li>
+                            <li>Define approved tools</li>
+                            <li>Assign governance roles</li>
+                            <li>Regular audits of AI use</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>📝 Documentation</h3>
+                        <ul>
+                            <li>Document all AI tools used</li>
+                            <li>Record prompts and outputs</li>
+                            <li>Explain validation methods</li>
+                            <li>Maintain audit trail</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="box" style="margin-top: 20px;">
+                    <h3>🎓 Training & Development</h3>
+                    <ul>
+                        <li>Regular staff training on AI capabilities and limitations</li>
+                        <li>Ethical AI use guidelines and best practices</li>
+                        <li>Continuous learning program as tools evolve</li>
+                        <li>Build internal AI champions and centers of excellence</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 16: Case Study Intro -->
+        <div class="slide">
+            <div class="content">
+                <h2>🎯 Case Study: Vendor Audit Exercise</h2>
+                <div class="box">
+                    <h3>Scenario</h3>
+                    <p style="font-size: 1.2em; line-height: 1.8;">You've been assigned to review vendor payments for a mid-size company to identify potential <span class="highlight">fraud, waste, and control weaknesses</span>.</p>
+                </div>
+                <div class="box">
+                    <h3>Dataset Provided</h3>
+                    <ul>
+                        <li><strong>Size:</strong> 500 transactions over 12 months</li>
+                        <li><strong>Columns:</strong> Date, Vendor Name, Amount, Category, Payment Method, Approver, Invoice #</li>
+                    </ul>
+                </div>
+                <div class="demo-box">
+                    <h3>Objective</h3>
+                    <p style="font-size: 1.2em;">Use AI to conduct a comprehensive analysis and identify key audit findings</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 17: Case Study Part A -->
+        <div class="slide">
+            <div class="content">
+                <h2>Case Study: Part A - Data Understanding</h2>
+                <div class="demo-box">
+                    <h3>Setup</h3>
+                    <ul>
+                        <li>Open transaction dataset in Excel</li>
+                        <li>Format as Table (Insert > Table or Ctrl + T)</li>
+                        <li>Name your table "Transactions"</li>
+                        <li>Open Copilot panel</li>
+                    </ul>
+                </div>
+                <h3>Prompt 1: High-Level Overview</h3>
+                <div class="prompt">"Summarize overall spending trends by category in 3 bullets. What's the total spend?"</div>
+                
+                <h3>Prompt 2: Vendor Concentration Risk</h3>
+                <div class="prompt">"Which vendors account for more than 15% of total spend? Show me a list with percentages."</div>
+            </div>
+        </div>
+
+        <!-- Slide 18: Case Study Part B -->
+        <div class="slide">
+            <div class="content">
+                <h2>Case Study: Part B - Anomaly Detection</h2>
+                <h3>Prompt 3: Statistical Outliers</h3>
+                <div class="prompt">"Highlight any unusually high payments compared to the average. Calculate the mean and standard deviation, then flag anything above 2 standard deviations."</div>
+                
+                <h3>Prompt 4: Pattern-Based Anomalies</h3>
+                <div class="prompt">"List 5 vendors with transactions above their normal spending patterns."</div>
+                
+                <h3>Prompt 5: Duplicate Investigation</h3>
+                <div class="prompt">"Find any duplicate payments - same vendor, same amount, within 7 days."</div>
+                
+                <h3>Prompt 6: Round Dollar Testing</h3>
+                <div class="prompt">"Show me all transactions that are exact round numbers. These may need investigation."</div>
+            </div>
+        </div>
+
+        <!-- Slide 19: Case Study Part C -->
+        <div class="slide">
+            <div class="content">
+                <h2>Case Study: Part C - Risk Analysis</h2>
+                <h3>Prompt 7: Payment Method Analysis</h3>
+                <div class="prompt">"Break down transactions by payment method. Are there any unusual patterns?"</div>
+                
+                <h3>Prompt 8: Approver Analysis</h3>
+                <div class="prompt">"Show me if any single approver has approved more than 40% of transactions."</div>
+                
+                <h3>Prompt 9: Timing Analysis</h3>
+                <div class="prompt">"Identify any transactions that occurred on weekends or outside business hours."</div>
+                
+                <h3>Prompt 10: Category Reasonableness</h3>
+                <div class="prompt">"For each spending category, show the average transaction size. Flag any individual transactions that are 5x above the category average."</div>
+            </div>
+        </div>
+
+        <!-- Slide 20: Case Study Part D -->
+        <div class="slide">
+            <div class="content">
+                <h2>Case Study: Part D - Reporting</h2>
+                <h3>Prompt 11: Create Dashboard</h3>
+                <div class="prompt">"Create a visual dashboard with:
+1. Top 10 vendors by spend (bar chart)
+2. Spending trend over time (line chart)
+3. Category breakdown (pie chart)"</div>
+                
+                <h3>Prompt 12: Explain Findings</h3>
+                <div class="prompt">"Explain these charts in a paragraph suitable for an audit report. Focus on key risks identified."</div>
+                
+                <h3>Prompt 13: Draft Audit Findings</h3>
+                <div class="prompt">"Write a draft audit note covering vendor concentration risks, unusual payment patterns, control weaknesses, and recommended actions. Use professional audit language."</div>
+            </div>
+        </div>
+
+        <!-- Slide 21: Case Study Part E -->
+        <div class="slide">
+            <div class="content">
+                <h2>Case Study: Part E - Advanced Analysis</h2>
+                <h3>Prompt 14: Predictive Analysis</h3>
+                <div class="prompt">"Based on spending patterns, predict next quarter's spending by vendor. Which vendors are likely to exceed $50,000?"</div>
+                
+                <h3>Prompt 15: Comparative Period Analysis</h3>
+                <div class="prompt">"Compare Q1 vs Q2 spending. Identify vendors with unusual increases or decreases."</div>
+                
+                <h3>Prompt 16: Comprehensive Risk Score</h3>
+                <div class="prompt">"Create a risk score for each vendor based on: total spend, number of transactions, payment method diversity, and any anomalies. Rank vendors by risk."</div>
+            </div>
+        </div>
+
+        <!-- Slide 22: Prompt Engineering -->
+        <div class="slide">
+            <div class="content">
+                <h2>🔹 Prompt Engineering for Auditors</h2>
+                <div class="box">
+                    <h3>Effective Prompt Structure</h3>
+                    <p style="font-size: 1.2em; margin-bottom: 20px;"><span class="highlight">[Context]</span> + <span class="highlight">[Task]</span> + <span class="highlight">[Format]</span> + <span class="highlight">[Constraints]</span></p>
+                    <div class="prompt">Example:
+"You are reviewing vendor payments [context]. Identify the top 5 vendors by spend [task] and present in a table with percentages [format]. Focus only on 2024 transactions [constraint]."</div>
+                </div>
+                <h3>Best Practices</h3>
+                <div class="two-column">
+                    <ul>
+                        <li>Be specific about output format</li>
+                        <li>Provide context about audit objective</li>
+                        <li>Set clear parameters and thresholds</li>
+                    </ul>
+                    <ul>
+                        <li>Ask for reasoning/explanation</li>
+                        <li>Iterate and refine based on outputs</li>
+                        <li>Use examples when possible</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 23: Integration with Workflow -->
+        <div class="slide">
+            <div class="content">
+                <h2>Integration with Audit Workflow</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Audit Phase</th>
+                            <th>AI Applications</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Planning</strong></td>
+                            <td>Risk assessment, materiality calculations, prior year analysis</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Testing</strong></td>
+                            <td>Transaction testing, sampling, analytical procedures, fraud detection</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Documentation</strong></td>
+                            <td>Workpaper narratives, memos, technical documentation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Reporting</strong></td>
+                            <td>Draft findings, management letters, executive summaries</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Follow-up</strong></td>
+                            <td>Tracking remediation, continuous monitoring, trend analysis</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 24: ROI and Business Case -->
+        <div class="slide">
+            <div class="content">
+                <h2>ROI & Business Case</h2>
+                <div class="two-column">
+                    <div class="box">
+                        <h3>📊 Metrics to Track</h3>
+                        <ul>
+                            <li>Time saved per audit (hours)</li>
+                            <li>Audit quality improvements (findings detected)</li>
+                            <li>Client satisfaction scores</li>
+                            <li>Staff productivity gains</li>
+                            <li>Training time reduction</li>
+                            <li>Error rate reduction</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>💰 Typical Benefits</h3>
+                        <ul>
+                            <li><span class="highlight">40-60%</span> reduction in data analysis time</li>
+                            <li><span class="highlight">30%</span> faster report preparation</li>
+                            <li><span class="highlight">100%</span> transaction coverage vs. sampling</li>
+                            <li><span class="highlight">Earlier</span> fraud detection</li>
+                            <li><span class="highlight">Higher</span> audit quality</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 25: Getting Started Roadmap -->
+        <div class="slide">
+            <div class="content">
+                <h2>🚀 Getting Started Roadmap</h2>
+                <div class="box">
+                    <h3>Week 1-2: Foundation</h3>
+                    <ul>
+                        <li>Obtain necessary AI tool licenses</li>
+                        <li>Complete internal training on approved tools</li>
+                        <li>Review firm's AI usage policies</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <h3>Week 3-4: Pilot Phase</h3>
+                    <ul>
+                        <li>Pilot AI on non-sensitive, internal datasets</li>
+                        <li>Document what works and doesn't work</li>
+                        <li>Build prompt library for common audit tasks</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <h3>Month 2-3: Expansion</h3>
+                    <ul>
+                        <li>Introduce AI in selected client audits</li>
+                        <li>Monitor quality and efficiency gains</li>
+                        <li>Gather feedback from team</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <h3>Month 4+: Scale</h3>
+                    <ul>
+                        <li>Expand to more audit areas</li>
+                        <li>Develop firm-wide best practices</li>
+                        <li>Regular training updates</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 26: Key Takeaways -->
+        <div class="slide">
+            <div class="content">
+                <h2>✅ Key Takeaways</h2>
+                <div class="box">
+                    <h3 style="color: #667eea;">Remember:</h3>
+                    <ul style="font-size: 1.3em; line-height: 2;">
+                        <li>AI <span class="highlight">augments, doesn't replace</span> auditor judgment</li>
+                        <li>Start with <span class="highlight">simple use cases</span> (summaries, anomaly detection)</li>
+                        <li><span class="highlight">Always validate</span> AI outputs against source data</li>
+                        <li>Focus on <span class="highlight">high-impact areas</span> (fraud detection, risk analysis)</li>
+                        <li><span class="highlight">Continuous learning</span> as AI tools evolve</li>
+                        <li>Document <span class="highlight">everything</span> for audit trail</li>
+                        <li>Prioritize <span class="highlight">data security</span> and ethics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 27: Resources -->
+        <div class="slide">
+            <div class="content">
+                <h2>📚 Resources & Learning Paths</h2>
+                <div class="two-column">
+                    <div class="box">
+                        <h3>Official Documentation</h3>
+                        <ul>
+                            <li><strong>Microsoft Copilot:</strong> aka.ms/CopilotLab</li>
+                            <li><strong>AICPA AI Guidance:</strong> aicpa.org/AI</li>
+                            <li><strong>Claude Documentation:</strong> docs.anthropic.com</li>
+                            <li><strong>Excel AI Features:</strong> support.microsoft.com</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>Communities & Support</h3>
+                        <ul>
+                            <li>Audit Analytics Community Forums</li>
+                            <li>Your firm's AI center of excellence</li>
+                            <li>LinkedIn AI in Accounting groups</li>
+                            <li>Microsoft Tech Community</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="box" style="margin-top: 20px;">
+                    <h3>Recommended Training</h3>
+                    <ul>
+                        <li>Microsoft Learn: AI Skills Challenge</li>
+                        <li>AICPA: AI & Data Analytics Certificate</li>
+                        <li>Coursera: AI for Everyone</li>
+                        <li>Internal firm AI workshops and labs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 28: Demo Tips -->
+        <div class="slide">
+            <div class="content">
+                <h2>🎬 Demo Presentation Tips</h2>
+                <div class="two-column">
+                    <div class="box">
+                        <h3>📋 Before the Demo</h3>
+                        <ul>
+                            <li>Test all prompts with your dataset</li>
+                            <li>Prepare backup screenshots</li>
+                            <li>Have printed sample outputs</li>
+                            <li>Create a prompt "cheat sheet"</li>
+                            <li>Practice timing (5-7 min per section)</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>🎤 During the Demo</h3>
+                        <ul>
+                            <li>Narrate your actions clearly</li>
+                            <li>Pause for outputs to generate</li>
+                            <li>Highlight key insights visually</li>
+                            <li>Show how to refine prompts</li>
+                            <li>Encourage questions throughout</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="box" style="margin-top: 20px;">
+                    <h3>🤝 Interactive Elements</h3>
+                    <ul>
+                        <li>Live polling: "What should we investigate first?"</li>
+                        <li>Audience prompts: Ask audience to suggest prompts</li>
+                        <li>Hands-on time: Let participants try on their devices</li>
+                        <li>Real-world connection: "Have you seen this in your audits?"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 29: Engagement Questions -->
+        <div class="slide">
+            <div class="content">
+                <h2>💬 Discussion & Engagement</h2>
+                <div class="box">
+                    <h3>Questions to Engage Your Audience:</h3>
+                    <ul style="font-size: 1.3em; line-height: 2.2; margin-top: 20px;">
+                        <li>❓ <strong>What's the most time-consuming part of your current audit process?</strong></li>
+                        <li>❓ <strong>Have you tried any AI tools already? What was your experience?</strong></li>
+                        <li>❓ <strong>What concerns do you have about using AI in audits?</strong></li>
+                        <li>❓ <strong>What would you want AI to help you with first?</strong></li>
+                        <li>❓ <strong>How do you think AI will change the auditor role in 5 years?</strong></li>
+                    </ul>
+                </div>
+                <div class="demo-box" style="margin-top: 30px;">
+                    <h3 style="text-align: center; color: #667eea;">Let's start a conversation!</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 30: Closing Slide -->
+        <div class="slide title-slide">
+            <div class="content">
+                <div class="icon">🎯</div>
+                <h1>Thank You!</h1>
+                <p class="subtitle" style="margin-top: 40px; font-size: 1.5em;">Ready to Transform Your Audit Process?</p>
+                <div style="margin-top: 60px; font-size: 1.3em;">
+                    <p>✨ Start small, think big</p>
+                    <p style="margin-top: 20px;">🚀 Experiment with confidence</p>
+                    <p style="margin-top: 20px;">📈 Measure and iterate</p>
+                    <p style="margin-top: 40px; font-size: 1.5em;"><strong>Questions?</strong></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="navigation">
+        <button id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total-slides').textContent = totalSlides;
+        
+        function showSlide(n) {
+            if (n > totalSlides) {
+                currentSlide = totalSlides;
+            }
+            if (n < 1) {
+                currentSlide = 1;
+            }
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            
+            document.getElementById('current-slide').textContent = currentSlide;
+            
+            // Update button states
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+            
+            // Update button text on last slide
+            if (currentSlide === totalSlides) {
+                document.getElementById('nextBtn').textContent = '✓ Finish';
+            } else {
+                document.getElementById('nextBtn').textContent = 'Next →';
+            }
+        }
+        
+        function changeSlide(n) {
+            currentSlide += n;
+            showSlide(currentSlide);
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            } else if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            }
+        });
+        
+        // Initialize
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
